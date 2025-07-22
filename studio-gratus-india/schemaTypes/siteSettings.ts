@@ -12,6 +12,24 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'logo',
+      title: 'Site Logo',
+      type: 'image',
+      description: 'Upload your site logo (recommended: 240x80px, PNG format)',
+      options: {
+        hotspot: false,
+      },
+      fields: [
+        {
+          name: 'alt',
+          type: 'string',
+          title: 'Alternative text',
+          description: 'Important for SEO and accessibility.',
+          validation: (Rule) => Rule.required(),
+        }
+      ],
+    }),
+    defineField({
       name: 'footerText',
       title: 'Footer Text',
       type: 'string',

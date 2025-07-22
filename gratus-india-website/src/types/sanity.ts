@@ -53,6 +53,7 @@ export interface Hero {
 export interface SiteSettings {
   _id: string;
   siteTitle: string;
+  logo?: SanityImage & { alt?: string };
   footerText: string;
   contactInfo?: string;
 }

@@ -46,6 +46,10 @@ export const queries = {
   siteSettings: `*[_type == "siteSettings"][0] {
     _id,
     siteTitle,
+    logo {
+      ...,
+      alt
+    },
     footerText,
     contactInfo
   }`,

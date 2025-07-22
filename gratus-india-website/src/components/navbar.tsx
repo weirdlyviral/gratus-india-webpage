@@ -7,6 +7,7 @@ import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { SiteSettings } from "@/types";
+import { urlFor } from "@/lib/sanity";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -49,58 +50,72 @@ export default function Navbar({ siteSettings }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white">
       {/* Desktop Layout */}
-      <div className="hidden md:flex container h-16 items-center justify-between px-4 mx-auto">
-        <Link href="/" className="flex items-center space-x-2">
-          <Image
-            src="/logo.png"
-            alt={siteSettings?.siteTitle || "Gratus India"}
-            width={120}
-            height={40}
-            className="h-12 w-auto"
-            priority
-          />
-        </Link>
+      <div className="hidden md:flex container min-h-16 py-3 items-center px-4 mx-auto">
+        {/* Logo - Left */}
+        <div className="flex-shrink-0">
+          <Link href="/" className="flex items-center space-x-2 py-2">
+            {siteSettings?.logo ? (
+              <Image
+                src={urlFor(siteSettings.logo).fit('max').width(280).url()}
+                alt={siteSettings.logo.alt || siteSettings.siteTitle || "Gratus India"}
+                width={140}
+                height={56}
+                className="max-h-14 w-auto object-contain"
+                priority
+              />
+            ) : (
+              <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-2xl font-bold text-transparent">
+                {siteSettings?.siteTitle || "Gratus India"}
+              </div>
+            )}
+          </Link>
+        </div>
 
-        <nav 
-          ref={navRef}
-          className="hidden md:flex items-center space-x-8 relative h-full"
-          onMouseLeave={() => setHoveredItem(null)}
-        >
-          {/* Animated pill background */}
-          <div
-            className="absolute h-8 bg-gray-100 rounded-full transition-all duration-300 ease-out pointer-events-none"
-            style={{
-              left: `${pillStyle.left}px`,
-              width: `${pillStyle.width}px`,
-              opacity: pillStyle.opacity,
-              top: '50%',
-              transform: 'translateY(-50%)',
-            }}
-          />
-          
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              ref={(el) => { linkRefs.current[link.href] = el; }}
-              href={link.href}
-              className="text-sm font-medium transition-colors relative z-10 px-3 py-2 hover:text-primary flex items-center"
-              onMouseEnter={() => setHoveredItem(link.href)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          
-          {/* Prominent Dealer CTA Button */}
-          <Button asChild className="ml-4 bg-gradient-to-r from-lime-200 to-blue-400 hover:from-lime-300 hover:to-blue-500 text-black shadow-md hover:shadow-lg transition-all duration-200">
+        {/* Centered Navigation */}
+        <div className="flex-1 flex justify-center">
+          <nav 
+            ref={navRef}
+            className="flex items-center space-x-8 relative"
+            onMouseLeave={() => setHoveredItem(null)}
+          >
+            {/* Animated pill background */}
+            <div
+              className="absolute h-8 bg-gray-100 rounded-full transition-all duration-300 ease-out pointer-events-none"
+              style={{
+                left: `${pillStyle.left}px`,
+                width: `${pillStyle.width}px`,
+                opacity: pillStyle.opacity,
+                top: '50%',
+                transform: 'translateY(-50%)',
+              }}
+            />
+            
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                ref={(el) => { linkRefs.current[link.href] = el; }}
+                href={link.href}
+                className="text-sm font-medium transition-colors relative z-10 px-3 py-2 hover:text-primary flex items-center"
+                onMouseEnter={() => setHoveredItem(link.href)}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        {/* Dealer CTA - Right */}
+        <div className="flex-shrink-0">
+          <Button asChild className="bg-gradient-to-r from-lime-200 to-blue-400 hover:from-lime-300 hover:to-blue-500 text-black shadow-md hover:shadow-lg transition-all duration-200">
             <Link href={dealerLink.href}>
               {dealerLink.label}
             </Link>
           </Button>
-        </nav>
+        </div>
       </div>
 
       {/* Mobile Layout */}
-      <div className="flex md:hidden h-16 items-center px-4">
+      <div className="flex md:hidden min-h-16 py-3 items-center px-4">
         {/* Hamburger Menu - Left */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
@@ -118,13 +133,19 @@ export default function Navbar({ siteSettings }: NavbarProps) {
                   className="flex items-center"
                   onClick={() => setIsOpen(false)}
                 >
-                  <Image
-                    src="/logo.png"
-                    alt={siteSettings?.siteTitle || "Gratus India"}
-                    width={120}
-                    height={40}
-                    className="h-10 w-auto"
-                  />
+                  {siteSettings?.logo ? (
+                    <Image
+                      src={urlFor(siteSettings.logo).fit('max').width(280).url()}
+                      alt={siteSettings.logo.alt || siteSettings.siteTitle || "Gratus India"}
+                      width={140}
+                      height={56}
+                      className="max-h-14 w-auto object-contain"
+                    />
+                  ) : (
+                    <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-xl font-bold text-transparent">
+                      {siteSettings?.siteTitle || "Gratus India"}
+                    </div>
+                  )}
                 </Link>
               </div>
 
@@ -174,15 +195,21 @@ export default function Navbar({ siteSettings }: NavbarProps) {
         
         {/* Logo - Center */}
         <div className="flex-1 flex justify-center">
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/logo.png"
-              alt={siteSettings?.siteTitle || "Gratus India"}
-              width={120}
-              height={40}
-              className="h-10 w-auto"
-              priority
-            />
+          <Link href="/" className="flex items-center py-2">
+            {siteSettings?.logo ? (
+              <Image
+                src={urlFor(siteSettings.logo).fit('max').width(240).url()}
+                alt={siteSettings.logo.alt || siteSettings.siteTitle || "Gratus India"}
+                width={140}
+                height={48}
+                className="max-h-12 w-auto object-contain"
+                priority
+              />
+            ) : (
+              <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-xl font-bold text-transparent">
+                {siteSettings?.siteTitle || "Gratus India"}
+              </div>
+            )}
           </Link>
         </div>
         
