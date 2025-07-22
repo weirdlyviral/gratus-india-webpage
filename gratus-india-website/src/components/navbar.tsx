@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,10 +12,11 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
   { href: "/where-to-buy", label: "Where to Buy" },
-  { href: "/dealers", label: "Dealers" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
+
+const dealerLink = { href: "/dealers", label: "Become a Dealer" };
 
 interface NavbarProps {
   siteSettings?: SiteSettings;
@@ -45,12 +47,18 @@ export default function Navbar({ siteSettings }: NavbarProps) {
   }, [hoveredItem]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between px-4 mx-auto">
+    <header className="sticky top-0 z-50 w-full border-b bg-white">
+      {/* Desktop Layout */}
+      <div className="hidden md:flex container h-16 items-center justify-between px-4 mx-auto">
         <Link href="/" className="flex items-center space-x-2">
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-2xl font-bold text-transparent">
-            {siteSettings?.siteTitle || "Gratus India"}
-          </div>
+          <Image
+            src="/logo.png"
+            alt={siteSettings?.siteTitle || "Gratus India"}
+            width={120}
+            height={40}
+            className="h-12 w-auto"
+            priority
+          />
         </Link>
 
         <nav 
@@ -81,42 +89,105 @@ export default function Navbar({ siteSettings }: NavbarProps) {
               {link.label}
             </Link>
           ))}
+          
+          {/* Prominent Dealer CTA Button */}
+          <Button asChild className="ml-4 bg-gradient-to-r from-lime-200 to-blue-400 hover:from-lime-300 hover:to-blue-500 text-black shadow-md hover:shadow-lg transition-all duration-200">
+            <Link href={dealerLink.href}>
+              {dealerLink.label}
+            </Link>
+          </Button>
         </nav>
+      </div>
 
-
+      {/* Mobile Layout */}
+      <div className="flex md:hidden h-16 items-center px-4">
+        {/* Hamburger Menu - Left */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="sm" className="md:hidden">
+            <Button variant="ghost" size="sm">
               <Menu className="h-5 w-5" />
               <span className="sr-only">Toggle menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-            <div className="flex flex-col space-y-6 mt-6">
-              <Link
-                href="/"
-                className="flex items-center space-x-2"
-                onClick={() => setIsOpen(false)}
-              >
-                <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-xl font-bold text-transparent">
-                  {siteSettings?.siteTitle || "Gratus India"}
+          <SheetContent side="left" className="w-[320px] sm:w-[400px] bg-white border-r border-gray-200">
+            <div className="flex flex-col h-full">
+              {/* Header Section */}
+              <div className="flex items-center justify-center py-6 border-b border-gray-100">
+                <Link
+                  href="/"
+                  className="flex items-center"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <Image
+                    src="/logo.png"
+                    alt={siteSettings?.siteTitle || "Gratus India"}
+                    width={120}
+                    height={40}
+                    className="h-10 w-auto"
+                  />
+                </Link>
+              </div>
+
+              {/* Navigation Section */}
+              <nav className="flex-1 px-6 py-8">
+                {/* Prominent Dealer CTA */}
+                <div className="mb-6">
+                  <Button asChild className="w-full bg-gradient-to-r from-lime-200 to-blue-400 hover:from-lime-300 hover:to-blue-500 text-black shadow-md hover:shadow-lg transition-all duration-200 text-lg font-semibold">
+                    <Link href={dealerLink.href} onClick={() => setIsOpen(false)}>
+                      🤝 {dealerLink.label}
+                    </Link>
+                  </Button>
                 </div>
-              </Link>
-              <nav className="flex flex-col space-y-4">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="text-lg font-medium transition-colors hover:text-primary"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                
+                {/* Regular Navigation Links */}
+                <div className="space-y-2">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="block px-4 py-3 text-lg font-medium text-gray-900 rounded-lg transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 hover:pl-6"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
               </nav>
+
+              {/* Footer Section */}
+              <div className="px-6 py-6 border-t border-gray-100 bg-gray-50">
+                <div className="text-center">
+                  <p className="text-sm text-gray-600 mb-3">
+                    Premium Household Appliances
+                  </p>
+                  <div className="flex items-center justify-center space-x-4 text-xs text-gray-500">
+                    <span className="flex items-center">
+                      <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                      15+ Years Experience
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </SheetContent>
         </Sheet>
+        
+        {/* Logo - Center */}
+        <div className="flex-1 flex justify-center">
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/logo.png"
+              alt={siteSettings?.siteTitle || "Gratus India"}
+              width={120}
+              height={40}
+              className="h-10 w-auto"
+              priority
+            />
+          </Link>
+        </div>
+        
+        {/* Right spacer for balance */}
+        <div className="w-10"></div>
       </div>
     </header>
   );
