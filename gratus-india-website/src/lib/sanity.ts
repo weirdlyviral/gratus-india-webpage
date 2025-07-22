@@ -1,0 +1,70 @@
+import { createClient } from '@sanity/client'
+import imageUrlBuilder from '@sanity/image-url'
+
+export const client = createClient({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
+  apiVersion: '2024-01-01',
+  useCdn: process.env.NODE_ENV === 'production',
+})
+
+const builder = imageUrlBuilder(client)
+
+export function urlFor(source: any) {
+  return builder.image(source)
+}
+
+// Common GROQ queries
+export const queries = {
+  products: `*[_type == "product"] | order(_createdAt desc) {
+    _id,
+    title,
+    description,
+    images,
+    specs,
+    buyLinks,
+    slug
+  }`,
+  
+  productBySlug: `*[_type == "product" && slug.current == $slug][0] {
+    _id,
+    title,
+    description,
+    images,
+    specs,
+    buyLinks,
+    slug
+  }`,
+  
+  hero: `*[_type == "hero"][0] {
+    _id,
+    headline,
+    subheadline,
+    backgroundImage
+  }`,
+  
+  siteSettings: `*[_type == "siteSettings"][0] {
+    _id,
+    siteTitle,
+    footerText,
+    contactInfo
+  }`,
+  
+  whereToBuy: `*[_type == "whereToBuy"][0] {
+    _id,
+    marketplaces
+  }`,
+  
+  pageContent: `*[_type == "pageContent" && slug.current == $slug][0] {
+    _id,
+    title,
+    content,
+    slug
+  }`,
+  
+  notFound: `*[_type == "notFound"][0] {
+    _id,
+    message,
+    image
+  }`
+}
