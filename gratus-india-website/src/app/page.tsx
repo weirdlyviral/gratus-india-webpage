@@ -34,7 +34,7 @@ export default async function Home() {
               hero.headline
             ) : (
               <>
-                Discover{" "}
+                Discover{<br />}
                 <FlipWords 
                   words={["Innovation", "Quality", "Reliability", "Comfort"]} 
                   className="text-4xl md:text-6xl font-bold text-blue-600"

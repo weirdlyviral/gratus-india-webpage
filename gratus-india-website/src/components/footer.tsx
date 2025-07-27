@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 import { SiteSettings } from "@/types";
+import Image from "next/image";
+import { urlFor } from "@/lib/sanity";
 
 const footerLinks = {
   company: [
     { href: "/about", label: "About Us" },
     { href: "/contact", label: "Contact" },
-    { href: "/careers", label: "Careers" },
   ],
   products: [
     { href: "/products", label: "All Products" },
@@ -32,7 +33,19 @@ export default function Footer({ siteSettings }: FooterProps) {
           <div className="space-y-4">
             <Link href="/" className="flex items-center space-x-2">
               <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-2xl font-bold text-transparent">
-                {siteSettings?.siteTitle || "Gratus India"}
+                 {siteSettings?.logo ? (
+                                    <Image
+                                      src={urlFor(siteSettings.logo).fit('max').width(280).url()}
+                                      alt={siteSettings.logo.alt || siteSettings.siteTitle || "Gratus India"}
+                                      width={140}
+                                      height={56}
+                                      className="max-h-14 w-auto object-contain"
+                                    />
+                                  ) : (
+                                    <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-xl font-bold text-transparent">
+                                      {siteSettings?.siteTitle || "Gratus India"}
+                                    </div>
+                                  )}
               </div>
             </Link>
             <p className="text-sm text-muted-foreground max-w-xs">
@@ -47,9 +60,10 @@ export default function Footer({ siteSettings }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors relative inline-block group"
                   >
                     {link.label}
+                    <span className="absolute left-0 bottom-0 w-full h-px bg-current transform scale-x-0 origin-right group-hover:origin-left transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
                   </Link>
                 </li>
               ))}
@@ -63,9 +77,10 @@ export default function Footer({ siteSettings }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors relative inline-block group"
                   >
                     {link.label}
+                    <span className="absolute left-0 bottom-0 w-full h-px bg-current transform scale-x-0 origin-right group-hover:origin-left transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
                   </Link>
                 </li>
               ))}
@@ -79,9 +94,10 @@ export default function Footer({ siteSettings }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors relative inline-block group"
                   >
                     {link.label}
+                    <span className="absolute left-0 bottom-0 w-full h-px bg-current transform scale-x-0 origin-right group-hover:origin-left transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
                   </Link>
                 </li>
               ))}
@@ -99,9 +115,10 @@ export default function Footer({ siteSettings }: FooterProps) {
             {siteSettings?.contactInfo && (
               <Link
                 href={`mailto:${siteSettings.contactInfo}`}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors relative inline-block group"
               >
                 {siteSettings.contactInfo}
+                <span className="absolute left-0 bottom-0 w-full h-px bg-current transform scale-x-0 origin-right group-hover:origin-left transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
               </Link>
             )}
           </div>
