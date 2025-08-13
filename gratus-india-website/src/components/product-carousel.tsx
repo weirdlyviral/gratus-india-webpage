@@ -24,11 +24,13 @@ export default function ProductCarousel({
   return (
     <div className={cn("w-full max-w-lg mx-auto", className)}>
       {/* Main Image */}
-      <div className="aspect-square overflow-hidden rounded-lg relative mb-3 bg-white">
+      <div className="aspect-[4/3] overflow-hidden rounded-lg relative mb-2 bg-white">
         <Image
           src={urlFor(images[currentIndex]).url()}
           alt={`${alt} - Image ${currentIndex + 1}`}
           fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          quality={85}
           className="object-contain transition-opacity duration-300"
         />
       </div>
@@ -52,6 +54,8 @@ export default function ProductCarousel({
                 src={urlFor(image).width(80).height(80).url()}
                 alt={`${alt} - Thumbnail ${index + 1}`}
                 fill
+                sizes="64px"
+                quality={75}
                 className="object-contain"
               />
             </button>

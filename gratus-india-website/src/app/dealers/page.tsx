@@ -68,17 +68,60 @@ export default function DealersPage() {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      {/* Hero Section */}
+      {/* Hero Section with Prominent CTA */}
       <div className="text-center mb-16">
         <Badge variant="secondary" className="mb-4">B2B Partnership Opportunity</Badge>
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
           Become a Gratus Dealer
         </h1>
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-8">
           Join our expanding network of authorized dealers across India. Partner with an established 
           OEM manufacturer with 15 years of proven success in the UAE market and bring premium 
           household appliances to your customers.
         </p>
+        
+        {/* Prominent Start Application Button */}
+        <div className="bg-gradient-to-r from-primary/10 via-primary/15 to-primary/10 rounded-2xl p-8 max-w-2xl mx-auto mb-8">
+          <div className="mb-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-4">
+              <Handshake className="h-8 w-8 text-primary-foreground" />
+            </div>
+            <h2 className="text-2xl font-bold text-foreground mb-2">Ready to Start Your Journey?</h2>
+            <p className="text-muted-foreground">
+              Begin your application now and join our growing dealer network
+            </p>
+          </div>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button 
+              size="lg" 
+              asChild
+              className="text-lg px-8 py-6 h-auto font-bold bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              <Link href="/dealers/apply">
+                🚀 Start Application Now
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild className="text-lg px-6 py-6 h-auto">
+              <Link href="#requirements">Learn Requirements</Link>
+            </Button>
+          </div>
+          
+          <div className="mt-6 flex items-center justify-center gap-8 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <CheckCircle className="h-4 w-4 text-green-600" />
+              <span>Quick Process</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle className="h-4 w-4 text-green-600" />
+              <span>Territory Protection</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle className="h-4 w-4 text-green-600" />
+              <span>Marketing Support</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Why Partner With Us */}
@@ -108,7 +151,7 @@ export default function DealersPage() {
       </section>
 
       {/* Requirements & Support */}
-      <section className="mb-16">
+      <section id="requirements" className="mb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Requirements */}
           <Card>
@@ -238,7 +281,7 @@ export default function DealersPage() {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
-                <Link href="/contact">Start Application</Link>
+                <Link href="/dealers/apply">Start Application</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="/products">View Products</Link>

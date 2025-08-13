@@ -26,6 +26,7 @@
   --chart-3: 197 37% 24%;
   --chart-4: 43 74% 66%;
   --chart-5: 27 87% 67%;
+  --footer-bg: 210 40% 92%;
 }
 
 .dark {
@@ -53,6 +54,7 @@
   --chart-3: 30 80% 55%;
   --chart-4: 280 65% 60%;
   --chart-5: 340 75% 55%;
+  --footer-bg: 210 20% 85%;
 }
 
 * {
@@ -63,4 +65,13 @@ body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-words-animation,
+  [data-framer-motion],
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

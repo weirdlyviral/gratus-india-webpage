@@ -23,13 +23,15 @@ export default async function Home() {
               src={urlFor(hero.backgroundImage).width(1920).height(800).url()}
               alt="Hero background"
               fill
+              sizes="100vw"
+              quality={85}
               className="object-cover opacity-20"
               priority
             />
           </div>
         )}
         <div className="container mx-auto text-center relative z-10">
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
             {hero?.headline ? (
               hero.headline
             ) : (
@@ -105,7 +107,7 @@ export default async function Home() {
                   <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 mb-4">
                     🤝 Partnership Opportunity
                   </div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
                     Become a Gratus Dealer
                   </h2>
                   <p className="text-lg text-gray-600 leading-relaxed">
@@ -160,7 +162,7 @@ export default async function Home() {
                     <Link href="/dealers">Learn More</Link>
                   </Button>
                   <Button variant="outline" asChild className="flex-1">
-                    <Link href="/contact">Apply Now</Link>
+                    <Link href="/dealers/apply">Apply Now</Link>
                   </Button>
                 </div>
               </div>
@@ -173,7 +175,7 @@ export default async function Home() {
       <section className="py-16 px-4 bg-gray-50">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
               Featured Products
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -200,7 +202,7 @@ export default async function Home() {
       {/* CTA Section */}
       <section className="py-20 px-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
         <div className="container mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-tight">
             Upgrade Your Home with Premium Appliances
           </h2>
           <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">

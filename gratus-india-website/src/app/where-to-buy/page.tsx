@@ -32,6 +32,8 @@ export default async function WhereToBuyPage() {
                     alt={`${marketplace.label} logo`}
                     width={80}
                     height={80}
+                    sizes="80px"
+                    quality={85}
                     className="object-contain"
                   />
                 ) : (

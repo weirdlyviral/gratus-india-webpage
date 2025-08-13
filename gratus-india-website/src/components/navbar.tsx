@@ -60,6 +60,8 @@ export default function Navbar({ siteSettings }: NavbarProps) {
                 alt={siteSettings.logo.alt || siteSettings.siteTitle || "Gratus India"}
                 width={140}
                 height={56}
+                sizes="140px"
+                quality={85}
                 className="max-h-14 w-auto object-contain"
                 priority
               />
@@ -119,12 +121,23 @@ export default function Navbar({ siteSettings }: NavbarProps) {
         {/* Hamburger Menu - Left */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="sm">
-              <Menu className="h-5 w-5" />
-              <span className="sr-only">Toggle menu</span>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="min-h-11 min-w-11 p-3"
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
+              aria-label="Toggle navigation menu"
+            >
+              <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-[320px] sm:w-[400px] bg-white border-r border-gray-200">
+          <SheetContent 
+            side="left" 
+            className="w-[320px] sm:w-[400px] bg-white border-r border-gray-200"
+            id="mobile-navigation"
+            onOpenAutoFocus={(e) => e.preventDefault()}
+          >
             <div className="flex flex-col h-full">
               {/* Header Section */}
               <div className="flex items-center justify-center py-6 border-b border-gray-100">
@@ -139,6 +152,8 @@ export default function Navbar({ siteSettings }: NavbarProps) {
                       alt={siteSettings.logo.alt || siteSettings.siteTitle || "Gratus India"}
                       width={140}
                       height={56}
+                      sizes="140px"
+                      quality={85}
                       className="max-h-14 w-auto object-contain"
                     />
                   ) : (
@@ -202,6 +217,8 @@ export default function Navbar({ siteSettings }: NavbarProps) {
                 alt={siteSettings.logo.alt || siteSettings.siteTitle || "Gratus India"}
                 width={140}
                 height={48}
+                sizes="140px"
+                quality={85}
                 className="max-h-12 w-auto object-contain"
                 priority
               />
