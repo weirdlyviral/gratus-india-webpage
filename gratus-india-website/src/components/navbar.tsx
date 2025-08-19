@@ -3,15 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
-import { Menu } from "lucide-react";
+import { Menu, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { SiteSettings } from "@/types";
 import { urlFor } from "@/lib/sanity";
+import { productCategories } from "@/lib/categories";
 
+const homeLink = { href: "/", label: "Home" };
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
   { href: "/where-to-buy", label: "Where to Buy" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -26,9 +26,11 @@ interface NavbarProps {
 export default function Navbar({ siteSettings }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+  const [showProductsDropdown, setShowProductsDropdown] = useState(false);
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
   const navRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<{ [key: string]: HTMLAnchorElement | null }>({});
+  const productsDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (hoveredItem && linkRefs.current[hoveredItem] && navRef.current) {
@@ -78,7 +80,10 @@ export default function Navbar({ siteSettings }: NavbarProps) {
           <nav 
             ref={navRef}
             className="flex items-center space-x-8 relative"
-            onMouseLeave={() => setHoveredItem(null)}
+            onMouseLeave={() => {
+              setHoveredItem(null);
+              setShowProductsDropdown(false);
+            }}
           >
             {/* Animated pill background */}
             <div
@@ -92,6 +97,72 @@ export default function Navbar({ siteSettings }: NavbarProps) {
               }}
             />
             
+            {/* Home Link */}
+            <Link
+              key={homeLink.href}
+              ref={(el) => { linkRefs.current[homeLink.href] = el; }}
+              href={homeLink.href}
+              className="text-sm font-medium transition-colors relative z-10 px-3 py-2 hover:text-primary flex items-center"
+              onMouseEnter={() => setHoveredItem(homeLink.href)}
+            >
+              {homeLink.label}
+            </Link>
+
+            {/* Products Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => {
+                setShowProductsDropdown(true);
+                setHoveredItem('/products');
+              }}
+              onMouseLeave={() => {
+                setShowProductsDropdown(false);
+                setHoveredItem(null);
+              }}
+            >
+              <div
+                ref={(el) => { linkRefs.current['/products'] = el as any; }}
+                className="text-sm font-medium transition-colors relative z-10 px-3 py-2 hover:text-primary flex items-center cursor-pointer"
+              >
+                Products <ChevronDown className="ml-1 h-3 w-3" />
+              </div>
+
+              {/* Dropdown Menu */}
+              {showProductsDropdown && (
+                <div 
+                  ref={productsDropdownRef}
+                  className="absolute top-full left-1/2 transform -translate-x-1/2 mt-0 w-72 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50"
+                >
+                  {/* Category Links */}
+                  {Object.entries(productCategories).map(([key, category]) => (
+                    <div key={key} className="relative">
+                      {category.available ? (
+                        <Link
+                          href={category.href}
+                          className="block px-4 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium"
+                        >
+                          {category.label}
+                        </Link>
+                      ) : (
+                        <div 
+                          className="block px-4 py-3 text-sm cursor-not-allowed opacity-60"
+                          title={category.comingSoonText}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-gray-500">{category.label}</span>
+                            <span className="text-xs bg-red-500 text-white px-2 py-1 rounded-full whitespace-nowrap ml-2">
+                              Coming Soon
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Remaining Navigation Links */}
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -140,7 +211,7 @@ export default function Navbar({ siteSettings }: NavbarProps) {
           >
             <div className="flex flex-col h-full">
               {/* Header Section */}
-              <div className="flex items-center justify-center py-6 border-b border-gray-100">
+              <div className="flex items-center justify-center py-6 border-b border-gray-200">
                 <Link
                   href="/"
                   className="flex items-center"
@@ -177,6 +248,51 @@ export default function Navbar({ siteSettings }: NavbarProps) {
                 
                 {/* Regular Navigation Links */}
                 <div className="space-y-2">
+                  {/* Home Link */}
+                  <Link
+                    key={homeLink.href}
+                    href={homeLink.href}
+                    className="block px-4 py-3 text-lg font-medium text-gray-900 rounded-lg transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 hover:pl-6"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {homeLink.label}
+                  </Link>
+                  
+                  {/* Products Section */}
+                  <div className="pt-2 border-t border-gray-200">
+                    <div className="px-4 py-2 text-sm font-semibold text-gray-500 uppercase tracking-wider">
+                      Products
+                    </div>
+                    
+                    {/* Category Links */}
+                    {Object.entries(productCategories).map(([key, category]) => (
+                      <div key={key}>
+                        {category.available ? (
+                          <Link
+                            href={category.href}
+                            className="block px-4 py-3 text-lg font-medium text-gray-900 rounded-lg transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 hover:pl-6"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {category.label}
+                          </Link>
+                        ) : (
+                          <div 
+                            className="block px-4 py-3 text-lg font-medium cursor-not-allowed opacity-60"
+                            title={category.comingSoonText}
+                          >
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-500">{category.label}</span>
+                              <span className="text-xs bg-red-500 text-white px-2 py-1 rounded-full whitespace-nowrap ml-2">
+                                Coming Soon
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {/* Remaining Navigation Links */}
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
@@ -191,14 +307,14 @@ export default function Navbar({ siteSettings }: NavbarProps) {
               </nav>
 
               {/* Footer Section */}
-              <div className="px-6 py-6 border-t border-gray-100 bg-gray-50">
+              <div className="px-6 py-6 border-t border-gray-200 bg-gray-100">
                 <div className="text-center">
                   <p className="text-sm text-gray-600 mb-3">
                     Premium Household Appliances
                   </p>
                   <div className="flex items-center justify-center space-x-4 text-xs text-gray-500">
                     <span className="flex items-center">
-                      <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-2"></div>
                       15+ Years Experience
                     </span>
                   </div>

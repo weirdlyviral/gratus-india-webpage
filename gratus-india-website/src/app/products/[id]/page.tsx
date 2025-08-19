@@ -73,10 +73,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           {/* Buy Links - Enhanced Focus - Moved Up for Priority */}
           {product.buyLinks.length > 0 && (
-            <div className="bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 rounded-2xl p-6 border-2 border-primary/20">
+            <div className="bg-gradient-to-r from-blue-50 via-blue-100 to-blue-50 rounded-2xl p-6 border-2 border-blue-200">
               <div className="text-center mb-6">
-                <h2 className="text-2xl font-bold text-foreground mb-2">🛒 Buy Now</h2>
-                <p className="text-muted-foreground">Choose your preferred platform below</p>
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">🛒 Buy Now</h2>
+                <p className="text-gray-600">Choose your preferred platform below</p>
               </div>
               
               <div className="space-y-4">
@@ -86,7 +86,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     <Button 
                       key={index} 
                       asChild 
-                      className="w-full justify-between text-base font-bold h-14 shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary relative overflow-hidden group"
+                      className="w-full justify-between text-base font-bold h-14 shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white relative overflow-hidden group"
                       size="lg"
                     >
                       <Link 
@@ -119,18 +119,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </div>
               
               {/* Trust Indicators */}
-              <div className="mt-6 pt-4 border-t border-primary/20">
+              <div className="mt-6 pt-4 border-t border-blue-200">
                 <div className="grid grid-cols-2 gap-4 text-center">
                   <div className="flex flex-col items-center">
                     <span className="text-2xl mb-1">🚚</span>
-                    <span className="text-sm font-medium text-foreground">Fast Delivery</span>
+                    <span className="text-sm font-medium text-gray-900">Fast Delivery</span>
                   </div>
                   <div className="flex flex-col items-center">
                     <span className="text-2xl mb-1">🔒</span>
-                    <span className="text-sm font-medium text-foreground">Secure Payment</span>
+                    <span className="text-sm font-medium text-gray-900">Secure Payment</span>
                   </div>
                 </div>
-                <p className="text-xs text-muted-foreground mt-4 text-center">
+                <p className="text-xs text-gray-600 mt-4 text-center">
                   * Prices and availability may vary by platform
                 </p>
               </div>

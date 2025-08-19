@@ -212,7 +212,7 @@ export default async function Home() {
             <Button size="lg" variant="secondary" asChild>
               <Link href="/products">Shop Now</Link>
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600" asChild>
+            <Button size="lg" variant="outline" className="border-white bg-transparent text-white hover:bg-white hover:text-blue-600" asChild>
               <Link href="/where-to-buy">Find Retailers</Link>
             </Button>
           </div>

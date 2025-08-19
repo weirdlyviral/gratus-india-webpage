@@ -61,6 +61,20 @@ export default defineType({
       validation: (Rule) => Rule.required().min(1),
     }),
     defineField({
+      name: 'category',
+      title: 'Category',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Air Conditioner', value: 'air-conditioner' },
+          { title: 'Washing Machine', value: 'washing-machine' },
+          { title: 'TV', value: 'tv' },
+        ],
+        layout: 'radio',
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'array',

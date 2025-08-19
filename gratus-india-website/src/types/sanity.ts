@@ -27,6 +27,7 @@ export interface Product {
   slug: {
     current: string;
   };
+  category: 'air-conditioner' | 'washing-machine' | 'tv';
   description?: PortableTextBlock[];
   images: SanityImage[];
   specs: Array<{

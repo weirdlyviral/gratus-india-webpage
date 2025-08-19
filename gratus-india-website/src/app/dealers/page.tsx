@@ -81,13 +81,13 @@ export default function DealersPage() {
         </p>
         
         {/* Prominent Start Application Button */}
-        <div className="bg-gradient-to-r from-primary/10 via-primary/15 to-primary/10 rounded-2xl p-8 max-w-2xl mx-auto mb-8">
+        <div className="bg-gradient-to-r from-blue-50 via-blue-100 to-blue-50 rounded-2xl p-8 max-w-2xl mx-auto mb-8">
           <div className="mb-6">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-4">
-              <Handshake className="h-8 w-8 text-primary-foreground" />
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-full mb-4">
+              <Handshake className="h-8 w-8 text-white" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">Ready to Start Your Journey?</h2>
-            <p className="text-muted-foreground">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Ready to Start Your Journey?</h2>
+            <p className="text-gray-600">
               Begin your application now and join our growing dealer network
             </p>
           </div>
@@ -96,7 +96,7 @@ export default function DealersPage() {
             <Button 
               size="lg" 
               asChild
-              className="text-lg px-8 py-6 h-auto font-bold bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-lg hover:shadow-xl transition-all duration-300"
+              className="text-lg px-8 py-6 h-auto font-bold bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl transition-all duration-300"
             >
               <Link href="/dealers/apply">
                 🚀 Start Application Now
@@ -107,7 +107,7 @@ export default function DealersPage() {
             </Button>
           </div>
           
-          <div className="mt-6 flex items-center justify-center gap-8 text-sm text-muted-foreground">
+          <div className="mt-6 flex items-center justify-center gap-8 text-sm text-gray-500">
             <div className="flex items-center gap-2">
               <CheckCircle className="h-4 w-4 text-green-600" />
               <span>Quick Process</span>
@@ -206,36 +206,25 @@ export default function DealersPage() {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <Card className="text-center">
             <CardContent className="p-6">
-              <div className="text-4xl mb-4">❄️</div>
               <h3 className="font-semibold mb-2">Air Conditioners</h3>
-              <p className="text-sm text-gray-600">Split, Window, and Inverter ACs</p>
+              <p className="text-sm text-gray-600">Split, Window, and Inverter ACs for every space</p>
             </CardContent>
           </Card>
           
           <Card className="text-center">
             <CardContent className="p-6">
-              <div className="text-4xl mb-4">🍳</div>
-              <h3 className="font-semibold mb-2">Kitchen Appliances</h3>
-              <p className="text-sm text-gray-600">Cooking and food preparation</p>
+              <h3 className="font-semibold mb-2">Washing Machines</h3>
+              <p className="text-sm text-gray-600">Advanced washing technology for superior fabric care</p>
             </CardContent>
           </Card>
           
           <Card className="text-center">
             <CardContent className="p-6">
-              <div className="text-4xl mb-4">🧺</div>
-              <h3 className="font-semibold mb-2">Laundry</h3>
-              <p className="text-sm text-gray-600">Washing machines and dryers</p>
-            </CardContent>
-          </Card>
-          
-          <Card className="text-center">
-            <CardContent className="p-6">
-              <div className="text-4xl mb-4">🏠</div>
-              <h3 className="font-semibold mb-2">Home Care</h3>
-              <p className="text-sm text-gray-600">Cleaning and maintenance</p>
+              <h3 className="font-semibold mb-2">TVs</h3>
+              <p className="text-sm text-gray-600">Next-generation entertainment displays</p>
             </CardContent>
           </Card>
         </div>

@@ -33,7 +33,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <div className="px-4 pb-16 pt-1 cursor-pointer hover:bg-gray-50/50 transition-colors">
             {/* Compact title spacing */}
             <div className="mb-2">
-              <h3 className="text-lg font-semibold leading-tight group-hover:text-primary transition-colors line-clamp-2">
+              <h3 className="text-lg font-semibold leading-tight group-hover:text-blue-600 transition-colors line-clamp-2">
                 {product.title}
               </h3>
             </div>
@@ -44,12 +44,12 @@ export default function ProductCard({ product }: ProductCardProps) {
                 {/* Primary specs as prominent badges */}
                 <div className="flex flex-wrap gap-2">
                   {product.specs.slice(0, 2).map((spec) => (
-                    <div key={spec._key} className="flex items-center bg-muted/60 rounded-lg px-3 py-2 border border-muted">
+                    <div key={spec._key} className="flex items-center bg-gray-50 rounded-lg px-3 py-2 border border-gray-200">
                       <div className="flex flex-col items-start min-w-0">
-                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                        <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
                           {spec.key}
                         </span>
-                        <span className="text-sm font-semibold text-foreground truncate">
+                        <span className="text-sm font-semibold text-gray-900 truncate">
                           {spec.value}
                         </span>
                       </div>
@@ -61,12 +61,12 @@ export default function ProductCard({ product }: ProductCardProps) {
                 {product.specs.length > 2 && (
                   <div className="flex flex-wrap gap-1.5">
                     {product.specs.slice(2, 5).map((spec) => (
-                      <div key={spec._key} className="bg-accent/40 text-accent-foreground rounded-full px-2.5 py-1 text-xs font-medium border border-accent/20">
-                        <span className="text-muted-foreground">{spec.key}:</span> {spec.value}
+                      <div key={spec._key} className="bg-blue-50 text-blue-900 rounded-full px-2.5 py-1 text-xs font-medium border border-blue-200">
+                        <span className="text-blue-600">{spec.key}:</span> {spec.value}
                       </div>
                     ))}
                     {product.specs.length > 5 && (
-                      <div className="bg-muted/40 text-muted-foreground rounded-full px-2.5 py-1 text-xs font-medium border border-muted/20">
+                      <div className="bg-gray-100 text-gray-600 rounded-full px-2.5 py-1 text-xs font-medium border border-gray-300">
                         +{product.specs.length - 5} more
                       </div>
                     )}

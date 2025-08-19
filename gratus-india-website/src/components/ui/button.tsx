@@ -10,7 +10,7 @@ const buttonVariants = cva(
     "inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold",
     "rounded-xl text-sm leading-none tracking-wide",
     "transition-all duration-200 ease-out transform-gpu will-change-transform",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
     "disabled:pointer-events-none disabled:opacity-60 disabled:transform-none disabled:shadow-none",
     "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
     // Smooth hover animations - subtle scale and enhanced shadow
@@ -20,33 +20,33 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Primary - High contrast using custom primary colors
+        // Primary - High contrast using blue colors
         default: [
-          "bg-primary text-primary-foreground shadow-md",
-          "hover:bg-primary/90 hover:shadow-xl",
+          "bg-blue-600 text-white shadow-md",
+          "hover:bg-blue-700 hover:shadow-lg",
         ],
-        // Secondary - Subtle design using custom secondary colors  
+        // Secondary - Subtle design using gray colors  
         secondary: [
-          "bg-secondary text-secondary-foreground shadow-sm border border-border",
-          "hover:bg-secondary/80 hover:border-border/80 hover:shadow-md",
+          "bg-gray-100 text-gray-900 shadow-sm border border-gray-200",
+          "hover:bg-gray-200 hover:text-gray-900 hover:border-gray-300 hover:shadow-md",
         ],
-        // Outline - Clean border with hover fill using custom colors
+        // Outline - Clean border with hover fill
         outline: [
-          "bg-transparent text-foreground border-2 border-border shadow-sm",
-          "hover:bg-foreground hover:text-background hover:border-foreground hover:shadow-md",
+          "bg-white text-gray-900 border-2 border-gray-300 shadow-sm",
+          "hover:bg-gray-50 hover:text-gray-900 hover:border-gray-400 hover:shadow-md",
         ],
-        // Legacy variants for backward compatibility
+        // Destructive variant
         destructive: [
-          "bg-destructive text-destructive-foreground shadow-md",
-          "hover:bg-destructive/90 hover:shadow-xl",
+          "bg-red-600 text-white shadow-md",
+          "hover:bg-red-700 hover:text-white hover:shadow-lg",
         ],
         ghost: [
-          "bg-transparent text-foreground",
-          "hover:bg-accent hover:text-accent-foreground",
+          "bg-transparent text-gray-900",
+          "hover:bg-gray-100 hover:text-gray-900",
         ],
         link: [
-          "bg-transparent text-primary underline-offset-4",
-          "hover:underline hover:text-primary/80",
+          "bg-transparent text-blue-600 underline-offset-4",
+          "hover:underline hover:text-blue-700",
         ],
       },
       size: {

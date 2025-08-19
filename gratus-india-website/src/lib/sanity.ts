@@ -19,6 +19,18 @@ export const queries = {
   products: `*[_type == "product"] | order(_createdAt desc) {
     _id,
     title,
+    category,
+    description,
+    images,
+    specs,
+    buyLinks,
+    slug
+  }`,
+  
+  productsByCategory: `*[_type == "product" && category == $category] | order(_createdAt desc) {
+    _id,
+    title,
+    category,
     description,
     images,
     specs,
@@ -29,6 +41,7 @@ export const queries = {
   productBySlug: `*[_type == "product" && slug.current == $slug][0] {
     _id,
     title,
+    category,
     description,
     images,
     specs,

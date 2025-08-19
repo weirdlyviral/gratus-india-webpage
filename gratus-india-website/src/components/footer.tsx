@@ -27,7 +27,7 @@ interface FooterProps {
 
 export default function Footer({ siteSettings }: FooterProps) {
   return (
-    <footer className="border-t bg-footer-bg">
+    <footer className="border-t bg-gray-100">
       <div className="container px-4 py-12 mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
@@ -50,7 +50,7 @@ export default function Footer({ siteSettings }: FooterProps) {
                                   )}
               </div>
             </Link>
-            <p className="text-sm text-foreground max-w-xs">
+            <p className="text-sm text-gray-700 max-w-xs">
               {siteSettings?.footerText || "Trusted household appliances brand from Dubai, now serving Indian families with 15 years of proven quality and reliability."}
             </p>
           </div>
@@ -62,7 +62,7 @@ export default function Footer({ siteSettings }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-foreground hover:text-primary transition-colors relative inline-block group"
+                    className="text-sm text-gray-700 hover:text-blue-600 transition-colors relative inline-block group"
                   >
                     {link.label}
                     <span className="absolute left-0 bottom-0 w-full h-px bg-current transform scale-x-0 origin-right group-hover:origin-left transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
@@ -79,7 +79,7 @@ export default function Footer({ siteSettings }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-foreground hover:text-primary transition-colors relative inline-block group"
+                    className="text-sm text-gray-700 hover:text-blue-600 transition-colors relative inline-block group"
                   >
                     {link.label}
                     <span className="absolute left-0 bottom-0 w-full h-px bg-current transform scale-x-0 origin-right group-hover:origin-left transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
@@ -96,7 +96,7 @@ export default function Footer({ siteSettings }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-foreground hover:text-primary transition-colors relative inline-block group"
+                    className="text-sm text-gray-700 hover:text-blue-600 transition-colors relative inline-block group"
                   >
                     {link.label}
                     <span className="absolute left-0 bottom-0 w-full h-px bg-current transform scale-x-0 origin-right group-hover:origin-left transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
@@ -110,14 +110,14 @@ export default function Footer({ siteSettings }: FooterProps) {
         <Separator className="my-8" />
 
         <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-          <p className="text-sm text-foreground">
+          <p className="text-sm text-gray-700">
             © {new Date().getFullYear()} {siteSettings?.siteTitle || "Gratus India"}. All rights reserved.
           </p>
           <div className="flex space-x-4">
             {siteSettings?.contactInfo && (
               <Link
                 href={`mailto:${siteSettings.contactInfo}`}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors relative inline-block group"
+                className="text-sm text-gray-500 hover:text-gray-700 transition-colors relative inline-block group"
               >
                 {siteSettings.contactInfo}
                 <span className="absolute left-0 bottom-0 w-full h-px bg-current transform scale-x-0 origin-right group-hover:origin-left transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
