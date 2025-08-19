@@ -5,9 +5,9 @@ import { notFound } from "next/navigation";
 import { productCategories, CategoryKey } from "@/lib/categories";
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     category: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -17,7 +17,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: CategoryPageProps) {
-  const category = productCategories[params.category as CategoryKey];
+  const { category: categoryParam } = await params;
+  const category = productCategories[categoryParam as CategoryKey];
   
   if (!category) {
     return {
@@ -32,7 +33,8 @@ export async function generateMetadata({ params }: CategoryPageProps) {
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
-  const categoryKey = params.category as CategoryKey;
+  const { category: categoryParam } = await params;
+  const categoryKey = categoryParam as CategoryKey;
   const category = productCategories[categoryKey];
 
   // Check if category exists
