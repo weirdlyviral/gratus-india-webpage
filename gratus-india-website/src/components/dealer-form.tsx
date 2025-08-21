@@ -50,6 +50,10 @@ export default function DealerForm() {
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: "" }));
     }
+    // Clear general error when user starts typing
+    if (errors.general) {
+      setErrors(prev => ({ ...prev, general: "" }));
+    }
   };
 
   const validateForm = (): boolean => {
@@ -83,11 +87,34 @@ export default function DealerForm() {
     setIsSubmitting(true);
     
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      console.log("Form submitted:", formData);
-      setIsSubmitted(true);
-    } catch (error) {
-      console.error("Error submitting form:", error);
+      const response = await fetch('/api/dealer-application', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setApplicationId(result.applicationId);
+        setIsSubmitted(true);
+      } else {
+        // Handle validation errors from server
+        if (result.errors) {
+          setErrors(result.errors);
+        } else {
+          // Show general error message
+          setErrors({
+            general: result.message || 'An error occurred while submitting your application. Please try again.'
+          });
+        }
+      }
+    } catch {
+      setErrors({
+        general: 'Network error: Please check your connection and try again.'
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -100,8 +127,9 @@ export default function DealerForm() {
           <CheckCircle className="h-16 w-16 text-green-600 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Application Submitted Successfully!</h2>
           <p className="text-gray-600 mb-6">
-            Thank you for your interest in becoming a Gratus dealer. Our business development team 
-            will review your application and contact you within 2-3 business days.
+            Thank you for your interest in becoming a Gratus dealer. We have sent confirmation details 
+            to your email address. Our business development team will review your application and contact 
+            you within 2-3 business days.
           </p>
           <div className="bg-blue-50 rounded-lg p-4 mb-6">
             <p className="text-sm text-blue-800">
@@ -148,6 +176,12 @@ export default function DealerForm() {
       
       <CardContent className="space-y-8">
         <form onSubmit={handleSubmit} className="space-y-8">
+          {/* General error message */}
+          {errors.general && (
+            <div className="bg-red-50 border border-red-200 rounded-md p-4">
+              <p className="text-sm text-red-600">{errors.general}</p>
+            </div>
+          )}
           {/* Personal Information */}
           <div className="space-y-6">
             <div className="border-b pb-2">

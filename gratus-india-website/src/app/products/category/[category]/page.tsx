@@ -3,6 +3,7 @@ import { client, queries } from "@/lib/sanity";
 import { Product } from "@/types";
 import { notFound } from "next/navigation";
 import { productCategories, CategoryKey } from "@/lib/categories";
+import Link from "next/dist/client/link";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -72,12 +73,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </div>
 
           <div className="mt-8">
-            <a 
+            <Link
               href="/products" 
               className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-lime-200 to-blue-400 hover:from-lime-300 hover:to-blue-500 text-black font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
             >
               Browse All Products
-            </a>
+            </Link>
           </div>
         </div>
       </div>
