@@ -102,11 +102,29 @@ gratus-india-website/
 - npm/yarn/pnpm
 
 ### Environment Variables
-Create a `.env.local` file:
+Create a `.env.local` file with the following variables:
+
 ```bash
+# Sanity CMS Configuration
 NEXT_PUBLIC_SANITY_PROJECT_ID=sp9deqz2
 NEXT_PUBLIC_SANITY_DATASET=production
+SANITY_API_TOKEN=your_sanity_read_token_here
+SANITY_API_TOKEN_WRITE=your_sanity_write_token_here
+
+# Email Configuration (Resend)
+RESEND_API_KEY=your_resend_api_key_here
+
+# Email Addresses
+EMAIL_FROM=GRATUS INDIA <onboarding@resend.dev>
+ADMIN_EMAIL=your_admin_email@example.com
+REPLY_TO_EMAIL=info@gratusworld.com
 ```
+
+**⚠️ Important for Production Deployment:**
+- The `.env.local` file is gitignored for security
+- **You must manually add these environment variables to your deployment platform (Vercel, Netlify, etc.)**
+- Missing environment variables will cause build failures, especially for the dealer application feature
+- Ensure all email-related variables are set for the dealer application system to work properly
 
 ### Development Setup
 
@@ -243,13 +261,32 @@ npm run dev
 
 ### Vercel (Recommended)
 1. Connect GitHub repository to Vercel
-2. Add environment variables in Vercel dashboard
+2. **Add environment variables in Vercel dashboard:**
+   - Go to Project Settings → Environment Variables
+   - Add each variable from your `.env.local` file
+   - Set environment for Production, Preview, and Development
 3. Deploy automatically on push to main branch
+
+**Required Environment Variables for Vercel:**
+```
+NEXT_PUBLIC_SANITY_PROJECT_ID
+NEXT_PUBLIC_SANITY_DATASET
+SANITY_API_TOKEN
+SANITY_API_TOKEN_WRITE
+RESEND_API_KEY
+EMAIL_FROM
+ADMIN_EMAIL
+REPLY_TO_EMAIL
+```
 
 ### Other Platforms
 - Ensure Node.js 18+ support
-- Configure environment variables
+- Configure ALL environment variables from `.env.local`
 - Run `npm run build && npm run start`
+
+**⚠️ Common Deployment Issue:**
+- **Missing API Key Error**: If you see "Missing API key. Pass it to the constructor" during build, it means the `RESEND_API_KEY` environment variable is not set in your deployment platform
+- **Solution**: Add the missing environment variable to your deployment platform's settings
 
 ## 🔍 SEO & Analytics
 

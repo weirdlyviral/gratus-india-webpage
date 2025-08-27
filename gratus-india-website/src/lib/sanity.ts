@@ -32,6 +32,7 @@ export const queries = {
     images,
     specs,
     buyLinks,
+    keyFeatures,
     slug
   }`,
   
@@ -54,14 +55,39 @@ export const queries = {
     images,
     specs,
     buyLinks,
+    keyFeatures,
+    certifications,
+    dimensions,
+    powerConsumption,
+    performanceSpecs,
+    designSpecs,
+    installationSpecs,
+    warrantyInfo,
     slug
   }`,
   
   hero: `*[_type == "hero"][0] {
     _id,
-    headline,
-    subheadline,
-    backgroundImage
+    slides[] {
+      _key,
+      headline,
+      subheadline,
+      backgroundImage,
+      overlayOpacity,
+      textPosition,
+      primaryButton {
+        text,
+        link
+      },
+      secondaryButton {
+        text,
+        link
+      }
+    },
+    autoScrollEnabled,
+    autoScrollInterval,
+    showIndicators,
+    showNavigation
   }`,
   
   siteSettings: `*[_type == "siteSettings"][0] {
@@ -72,7 +98,14 @@ export const queries = {
       alt
     },
     footerText,
-    contactInfo
+    contactInfo,
+    companyStats,
+    heritage,
+    emails,
+    phoneNumbers,
+    businessHours,
+    trustMessages,
+    marketingCopy
   }`,
   
   whereToBuy: `*[_type == "whereToBuy"][0] {

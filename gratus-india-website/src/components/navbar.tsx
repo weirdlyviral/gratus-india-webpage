@@ -179,7 +179,7 @@ export default function Navbar({ siteSettings }: NavbarProps) {
 
         {/* Dealer CTA - Right */}
         <div className="flex-shrink-0">
-          <Button asChild className="bg-gradient-to-r from-lime-200 to-blue-400 hover:from-lime-300 hover:to-blue-500 text-black shadow-md hover:shadow-lg transition-all duration-200">
+          <Button asChild className="bg-lime-400 text-black shadow-md hover:shadow-lg hover:bg-lime-500 transition-all duration-200">
             <Link href={dealerLink.href}>
               {dealerLink.label}
             </Link>
@@ -239,7 +239,7 @@ export default function Navbar({ siteSettings }: NavbarProps) {
               <nav className="flex-1 px-6 py-8">
                 {/* Prominent Dealer CTA */}
                 <div className="mb-6">
-                  <Button asChild className="w-full bg-gradient-to-r from-lime-200 to-blue-400 hover:from-lime-300 hover:to-blue-500 text-black shadow-md hover:shadow-lg transition-all duration-200 text-lg font-semibold">
+                  <Button asChild className="w-full bg-lime-400 hover:bg-lime-500 text-black shadow-md hover:shadow-lg transition-all duration-200 text-lg font-semibold">
                     <Link href={dealerLink.href} onClick={() => setIsOpen(false)}>
                       🤝 {dealerLink.label}
                     </Link>
