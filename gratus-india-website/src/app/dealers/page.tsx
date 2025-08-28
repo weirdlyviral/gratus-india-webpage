@@ -69,7 +69,7 @@ export default function DealersPage() {
     <div className="container mx-auto px-4 py-12">
       {/* Hero Section with Prominent CTA */}
       <div className="text-center mb-16">
-        <Badge variant="secondary" className="mb-4">B2B Partnership Opportunity</Badge>
+        <Badge variant="secondary" className="bg-blue-100 text-blue-800 px-3 py-2 font-bold rounded-full mb-4">B2B Partnership Opportunity</Badge>
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
           Become a Gratus Dealer
         </h1>

@@ -36,6 +36,54 @@ export interface Product {
     value: string;
   }>;
   buyLinks: BuyLink[];
+  
+  // Enhanced Features
+  keyFeatures?: string[]; // Top selling points
+  
+  // Certifications & Trust
+  certifications?: Array<{
+    name: string;
+    region: 'India' | 'International';
+    logo?: SanityImage;
+    description?: string;
+  }>;
+  
+  // Physical Specifications
+  dimensions?: {
+    height: number;
+    width: number;
+    depth: number;
+    unit: 'mm' | 'inches';
+  };
+  powerConsumption?: {
+    rated: number; // watts
+    maximum: number; // watts
+    voltage: string; // e.g., "220-240V, 50Hz"
+  };
+  
+  // Enhanced Specifications (grouped)
+  performanceSpecs?: Array<{
+    _key: string;
+    key: string;
+    value: string;
+  }>;
+  designSpecs?: Array<{
+    _key: string;
+    key: string;
+    value: string;
+  }>;
+  installationSpecs?: Array<{
+    _key: string;
+    key: string;
+    value: string;
+  }>;
+  
+  // Authority & Trust
+  warrantyInfo?: {
+    period: string;
+    coverage: string[];
+    regional?: boolean; // India specific warranty
+  };
 }
 
 export interface BuyLink {
@@ -44,11 +92,30 @@ export interface BuyLink {
   url: string;
 }
 
+export interface HeroSlide {
+  _key: string;
+  headline?: string;
+  subheadline?: string;
+  backgroundImage: SanityImage;
+  overlayOpacity?: number;
+  textPosition?: 'center' | 'left' | 'right';
+  primaryButton?: {
+    text: string;
+    link: string;
+  };
+  secondaryButton?: {
+    text: string;
+    link: string;
+  };
+}
+
 export interface Hero {
   _id: string;
-  headline: string;
-  subheadline?: string;
-  backgroundImage?: SanityImage;
+  slides: HeroSlide[];
+  autoScrollEnabled?: boolean;
+  autoScrollInterval?: number;
+  showIndicators?: boolean;
+  showNavigation?: boolean;
 }
 
 export interface SiteSettings {
@@ -57,6 +124,47 @@ export interface SiteSettings {
   logo?: SanityImage & { alt?: string };
   footerText: string;
   contactInfo?: string;
+  companyStats?: {
+    yearsInBusiness: number;
+    happyCustomers: string;
+    projectsCompleted: string;
+    supportHours: string;
+  };
+  heritage?: {
+    uaeYears: number;
+    establishedYear: number;
+    tagline: string;
+    keyAchievements: string[];
+  };
+  emails?: {
+    main: string;
+    sales?: string;
+    support?: string;
+    info?: string;
+  };
+  phoneNumbers?: {
+    main: string;
+    sales?: string;
+    support?: string;
+    whatsapp?: string;
+  };
+  businessHours?: {
+    weekdays: string;
+    weekends: string;
+    responseTime: string;
+  };
+  trustMessages?: {
+    mainTagline: string;
+    qualityPromise: string;
+    servicePromise: string;
+    trustPoints: string[];
+  };
+  marketingCopy?: {
+    heroSubtitle: string;
+    whyChooseUs: string;
+    bulkOrderHeading: string;
+    individualPurchaseHeading: string;
+  };
 }
 
 export interface WhereToBuy {

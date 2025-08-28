@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import ProductCard from "@/components/product-card";
+import HeroBanner from "@/components/hero-banner";
 import { FlipWords } from "@/components/ui/flip-words";
-import { client, queries, urlFor } from "@/lib/sanity";
+import { client, queries } from "@/lib/sanity";
 import { Product, Hero } from "@/types";
 import { ArrowRight, Star, Shield, Zap } from "lucide-react";
 
@@ -15,52 +15,36 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-50 to-indigo-100 py-20 px-4 overflow-hidden">
-        {hero?.backgroundImage && (
-          <div className="absolute inset-0 z-0">
-            <Image
-              src={urlFor(hero.backgroundImage).width(1920).height(800).url()}
-              alt="Hero background"
-              fill
-              sizes="100vw"
-              quality={85}
-              className="object-cover opacity-20"
-              priority
-            />
-          </div>
-        )}
-        <div className="container mx-auto text-center relative z-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-            {hero?.headline ? (
-              hero.headline
-            ) : (
-              <>
-                Discover{<br />}
-                <FlipWords 
-                  words={["Innovation", "Quality", "Reliability", "Comfort"]} 
-                  className="text-4xl md:text-6xl font-bold text-blue-600"
-                />
-              </>
-            )}
-          </h1>
-          {hero?.subheadline && (
+      {/* Enhanced Hero Banner */}
+      {hero && hero.slides?.length > 0 ? (
+        <HeroBanner hero={hero} />
+      ) : (
+        /* Fallback Hero Section */
+        <section className="relative bg-gradient-to-br from-blue-50 to-indigo-100 py-20 px-4 overflow-hidden min-h-[60vh] flex items-center">
+          <div className="container mx-auto text-center relative z-10">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+              Discover{<br />}
+              <FlipWords 
+                words={["Innovation", "Quality", "Reliability", "Comfort"]} 
+                className="text-4xl md:text-6xl font-bold text-blue-600"
+              />
+            </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              {hero.subheadline}
+              Experience premium home appliances with 15+ years of proven excellence from UAE to India.
             </p>
-          )}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" asChild>
-              <Link href="/products">
-                Shop Now <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/about">Learn More</Link>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" asChild>
+                <Link href="/products">
+                  Shop Now <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link href="/about">Learn More</Link>
+              </Button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Features Section */}
       <section className="py-16 px-4">
