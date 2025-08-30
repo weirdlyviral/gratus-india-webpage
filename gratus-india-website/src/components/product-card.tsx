@@ -13,11 +13,11 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Card className="overflow-hidden group border-0 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative">
-      <CardContent className="p-0">
+    <Card className="overflow-hidden group border-0 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col">
+      <CardContent className="p-0 flex flex-col flex-1">
         {/* Product image */}
-        <div className="p-3 pb-2">
-          <div className="aspect-[4/3] overflow-hidden rounded-lg relative bg-white">
+        <div className="p-2 sm:p-3 pb-1 sm:pb-2">
+          <div className="aspect-[4/3] overflow-hidden rounded-md sm:rounded-lg relative bg-white">
             <Image
               src={urlFor(product.images[0]).url()}
               alt={product.title}
@@ -29,11 +29,11 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
         
-        <Link href={`/products/${product.slug.current}`}>
-          <div className="px-4 pb-16 pt-1 cursor-pointer hover:bg-gray-50/50 transition-colors">
+        <Link href={`/products/${product.slug.current}`} className="flex-1">
+          <div className="px-2 sm:px-3 pb-2 pt-1 cursor-pointer hover:bg-gray-50/50 transition-colors">
             {/* Compact title spacing */}
             <div className="mb-2">
-              <h3 className="text-lg font-semibold leading-tight group-hover:text-blue-600 transition-colors line-clamp-2">
+              <h3 className="text-base sm:text-lg font-semibold leading-tight group-hover:text-blue-600 transition-colors line-clamp-2">
                 {product.title}
               </h3>
             </div>
@@ -42,14 +42,14 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.specs && product.specs.length > 0 && (
               <div className="space-y-2">
                 {/* Primary specs as prominent badges */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1 sm:gap-1.5">
                   {product.specs.slice(0, 2).map((spec) => (
-                    <div key={spec._key} className="flex items-center bg-gray-50 rounded-lg px-3 py-2 border border-gray-200">
+                    <div key={spec._key} className="flex items-center bg-gray-50 rounded px-1.5 sm:px-2 py-1 sm:py-1.5 border border-gray-200 text-xs">
                       <div className="flex flex-col items-start min-w-0">
-                        <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">
                           {spec.key}
                         </span>
-                        <span className="text-sm font-semibold text-gray-900 truncate">
+                        <span className="text-xs font-semibold text-gray-900 truncate">
                           {spec.value}
                         </span>
                       </div>
@@ -59,15 +59,15 @@ export default function ProductCard({ product }: ProductCardProps) {
                 
                 {/* Additional specs as compact pills if more than 2 */}
                 {product.specs.length > 2 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {product.specs.slice(2, 5).map((spec) => (
-                      <div key={spec._key} className="bg-blue-50 text-blue-900 rounded-full px-2.5 py-1 text-xs font-medium border border-blue-200">
+                  <div className="flex flex-wrap gap-1">
+                    {product.specs.slice(2, 4).map((spec) => (
+                      <div key={spec._key} className="bg-blue-50 text-blue-900 rounded-full px-1.5 sm:px-2 py-0.5 text-xs font-medium border border-blue-200">
                         <span className="text-blue-600">{spec.key}:</span> {spec.value}
                       </div>
                     ))}
-                    {product.specs.length > 5 && (
-                      <div className="bg-gray-100 text-gray-600 rounded-full px-2.5 py-1 text-xs font-medium border border-gray-300">
-                        +{product.specs.length - 5} more
+                    {product.specs.length > 4 && (
+                      <div className="bg-gray-100 text-gray-600 rounded-full px-1.5 sm:px-2 py-0.5 text-xs font-medium border border-gray-300">
+                        +{product.specs.length - 4} more
                       </div>
                     )}
                   </div>
@@ -76,20 +76,20 @@ export default function ProductCard({ product }: ProductCardProps) {
             )}
           </div>
         </Link>
+        
+        {product.buyLinks.length > 0 && (
+          <div className="p-2 sm:p-3 pt-2">
+            <Button 
+              asChild 
+              className="bg-green-600 hover:bg-green-700 text-white font-semibold w-full min-h-11 shadow-lg text-sm sm:text-base"
+            >
+              <Link href={product.buyLinks[0].url} target="_blank" rel="noopener noreferrer">
+                Buy Now
+              </Link>
+            </Button>
+          </div>
+        )}
       </CardContent>
-      
-      {product.buyLinks.length > 0 && (
-        <div className="absolute bottom-4 right-4 z-10">
-          <Button 
-            asChild 
-            className="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 min-h-11 sm:px-6 sm:py-2 sm:min-h-auto shadow-lg"
-          >
-            <Link href={product.buyLinks[0].url} target="_blank" rel="noopener noreferrer">
-              Buy Now
-            </Link>
-          </Button>
-        </div>
-      )}
     </Card>
   );
 }

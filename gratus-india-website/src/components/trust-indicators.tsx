@@ -105,25 +105,25 @@ export default function TrustIndicators({ product, siteSettings, className }: Tr
           
           <div className="grid grid-cols-2 gap-4 mb-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-1">
+              <div className="text-2xl font-bold text-orange-600 mb-1">
                 {siteSettings?.heritage?.uaeYears || 15}+
               </div>
               <div className="text-sm text-gray-600">Years Experience</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-1">
-                {siteSettings?.companyStats?.happyCustomers || "1000+"}
+              <div className="text-2xl font-bold text-orange-600 mb-1">
+                {siteSettings?.companyStats?.happyCustomers || "1M+"}
               </div>
               <div className="text-sm text-gray-600">Happy Customers</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-1">
-                {siteSettings?.companyStats?.projectsCompleted || "500+"}
+              <div className="text-2xl font-bold text-orange-600 mb-1">
+                {siteSettings?.companyStats?.projectsCompleted || "50K+"}
               </div>
               <div className="text-sm text-gray-600">Projects</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-1">
+              <div className="text-2xl font-bold text-orange-600 mb-1">
                 {siteSettings?.companyStats?.supportHours || "24/7"}
               </div>
               <div className="text-sm text-gray-600">Support</div>
@@ -185,7 +185,7 @@ export default function TrustIndicators({ product, siteSettings, className }: Tr
               </div>
               Why Choose This Model
             </h3>
-            <div className="grid gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {product.keyFeatures.map((feature, index) => (
                 <div key={index} className="flex items-start gap-3 p-3 bg-purple-50 rounded-lg">
                   <div className="bg-purple-600 text-white rounded-full p-1 mt-0.5">
@@ -203,11 +203,11 @@ export default function TrustIndicators({ product, siteSettings, className }: Tr
           <div className="flex items-center justify-center gap-2 mb-2">
             <Shield className="w-6 h-6" />
             <span className="text-xl font-bold">
-              {siteSettings?.trustMessages?.qualityPromise || "Your Peace of Mind Guaranteed"}
+              {siteSettings?.trustMessages?.qualityPromise || "Peace of Mind Guaranteed"}
             </span>
           </div>
           <p className="text-blue-100 text-sm">
-            🇮🇳 Bringing UAE-proven quality to Indian homes • 🛠️ Local service support • 🚀 {siteSettings?.heritage?.uaeYears || 15}+ years of excellence
+            🇮🇳 Bringing UAE-proven quality to Indian homes  • 🛠️ Local service support • 🚀 {siteSettings?.heritage?.uaeYears || 15}+ years of excellence
           </p>
         </div>
       </div>

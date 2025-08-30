@@ -168,8 +168,8 @@ export default function DealerForm() {
         <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
           <Building2 className="h-8 w-8 text-blue-600" />
         </div>
-        <h2 className="text-2xl font-bold">Dealer Application Form</h2>
-        <p className="text-gray-600 mt-2">
+        <h2 className="text-xl sm:text-2xl font-bold">Dealer Application Form</h2>
+        <p className="text-gray-600 mt-2 text-sm sm:text-base">
           Fill out this form to start your journey as a Gratus authorized dealer.
         </p>
       </CardHeader>
@@ -184,21 +184,21 @@ export default function DealerForm() {
           )}
           {/* Personal Information */}
           <div className="space-y-6">
-            <div className="border-b pb-2">
-              <h3 className="text-lg font-semibold text-gray-900">Personal Information</h3>
+            <div className="border-b pb-3">
+              <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1">Personal Information</h3>
               <p className="text-sm text-gray-600">Primary contact details for the application</p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <div className="space-y-2">
-                <label htmlFor="fullName" className="block text-sm font-medium">Full Name *</label>
+                <label htmlFor="fullName" className="block text-sm font-medium mb-1">Full Name *</label>
                 <input
                   id="fullName"
                   type="text"
                   placeholder="Enter your full name"
                   value={formData.fullName}
                   onChange={(e) => handleInputChange("fullName", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.fullName ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -215,7 +215,7 @@ export default function DealerForm() {
                   placeholder="Enter your email address"
                   value={formData.email}
                   onChange={(e) => handleInputChange("email", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.email ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -232,7 +232,7 @@ export default function DealerForm() {
                   placeholder="Enter your mobile number"
                   value={formData.phone}
                   onChange={(e) => handleInputChange("phone", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.phone ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -250,7 +250,7 @@ export default function DealerForm() {
               <p className="text-sm text-gray-600">Details about your current business operations</p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <div className="space-y-2">
                 <label htmlFor="businessName" className="block text-sm font-medium">Business Name *</label>
                 <input
@@ -259,7 +259,7 @@ export default function DealerForm() {
                   placeholder="Enter your business name"
                   value={formData.businessName}
                   onChange={(e) => handleInputChange("businessName", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.businessName ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -274,7 +274,7 @@ export default function DealerForm() {
                   id="businessType"
                   value={formData.businessType}
                   onChange={(e) => handleInputChange("businessType", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.businessType ? "border-red-500" : "border-gray-300"
                   }`}
                 >
@@ -299,7 +299,7 @@ export default function DealerForm() {
               <p className="text-sm text-gray-600">Business location information</p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               <div className="space-y-2">
                 <label htmlFor="city" className="block text-sm font-medium">City *</label>
                 <input
@@ -308,7 +308,7 @@ export default function DealerForm() {
                   placeholder="Enter city"
                   value={formData.city}
                   onChange={(e) => handleInputChange("city", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.city ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -325,7 +325,7 @@ export default function DealerForm() {
                   placeholder="Enter state"
                   value={formData.state}
                   onChange={(e) => handleInputChange("state", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.state ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -342,7 +342,7 @@ export default function DealerForm() {
                   placeholder="Enter PIN code"
                   value={formData.pincode}
                   onChange={(e) => handleInputChange("pincode", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.pincode ? "border-red-500" : "border-gray-300"
                   }`}
                 />
@@ -360,14 +360,14 @@ export default function DealerForm() {
               <p className="text-sm text-gray-600">Investment capacity and experience</p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <div className="space-y-2">
                 <label htmlFor="investmentCapacity" className="block text-sm font-medium">Investment Capacity *</label>
                 <select
                   id="investmentCapacity"
                   value={formData.investmentCapacity}
                   onChange={(e) => handleInputChange("investmentCapacity", e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-3 min-h-[44px] border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     errors.investmentCapacity ? "border-red-500" : "border-gray-300"
                   }`}
                 >
@@ -391,7 +391,7 @@ export default function DealerForm() {
                   value={formData.experience}
                   onChange={(e) => handleInputChange("experience", e.target.value)}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-3 min-h-[44px] border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
@@ -403,16 +403,16 @@ export default function DealerForm() {
               <h3 className="text-lg font-semibold text-gray-900">Terms & Agreements</h3>
             </div>
             
-            <div className="flex items-start space-x-2">
+            <div className="flex items-start space-x-3">
               <input
                 id="agreesToTerms"
                 type="checkbox"
                 checked={formData.agreesToTerms}
                 onChange={(e) => handleInputChange("agreesToTerms", e.target.checked)}
-                className="mt-1"
+                className="w-4 h-4 mt-1 mr-2 flex-shrink-0"
               />
               <div>
-                <label htmlFor="agreesToTerms" className="text-sm font-normal">
+                <label htmlFor="agreesToTerms" className="text-sm font-normal cursor-pointer leading-relaxed">
                   I agree to the terms and conditions and privacy policy *
                 </label>
                 {errors.agreesToTerms && (
@@ -424,7 +424,7 @@ export default function DealerForm() {
 
           {/* Submit Button */}
           <div className="pt-6">
-            <div className="bg-blue-50 rounded-lg p-4 mb-6">
+            <div className="bg-blue-50 rounded-lg p-4 sm:p-6 mb-6">
               <p className="text-sm text-blue-800 flex items-start">
                 <span className="mr-2">ℹ️</span>
                 Please ensure all information is accurate as this will be used for business verification. 

@@ -15,12 +15,9 @@ export default function IndianMarketLegacy({ product, siteSettings }: IndianMark
           <Award className="w-4 h-4" />
           {siteSettings?.heritage?.tagline || "Proven Excellence from UAE to India"}
         </div>
-        <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
-          🇮🇳 Premium Quality, Now Available in India
+        <h2 className="text-2xl md:text-2xl font-bold text-gray-900 mb-2">
+          Premium Quality, Now Available in India
         </h2>
-        <p className="text-gray-700 text-lg">
-          {siteSettings?.heritage?.uaeYears || 15}+ Years of UAE Market Leadership • Bringing World-Class Standards to India
-        </p>
       </div>
 
       {/* Key Stats Grid */}
@@ -32,19 +29,19 @@ export default function IndianMarketLegacy({ product, siteSettings }: IndianMark
           <div className="text-sm text-gray-600">Years in UAE</div>
         </div>
         <div className="text-center bg-white rounded-lg p-3 shadow-sm">
-          <div className="text-2xl font-bold text-blue-600 mb-1">
+          <div className="text-xl font-bold text-blue-600 mb-1">
             {siteSettings?.companyStats?.happyCustomers || "1M+"}
           </div>
           <div className="text-sm text-gray-600">Happy Customers</div>
         </div>
         <div className="text-center bg-white rounded-lg p-3 shadow-sm">
-          <div className="text-2xl font-bold text-blue-600 mb-1">
+          <div className="text-xl font-bold text-blue-600 mb-1">
             {siteSettings?.companyStats?.projectsCompleted || "500+"}
           </div>
           <div className="text-sm text-gray-600">Projects</div>
         </div>
         <div className="text-center bg-white rounded-lg p-3 shadow-sm">
-          <div className="text-2xl font-bold text-blue-600 mb-1">
+          <div className="text-xl font-bold text-blue-600 mb-1">
             {siteSettings?.companyStats?.supportHours || "24/7"}
           </div>
           <div className="text-sm text-gray-600">Support</div>
@@ -115,19 +112,6 @@ export default function IndianMarketLegacy({ product, siteSettings }: IndianMark
               </li>
             </ul>
           </div>
-        </div>
-      </div>
-
-      {/* Bottom Trust Banner */}
-      <div className="text-center mt-6 pt-4 border-t border-blue-200">
-        <p className="text-sm text-gray-600 mb-2">
-          🏆 <strong>From UAE Excellence to Indian Homes</strong> - Experience the same premium quality that made us leaders in the UAE market.
-        </p>
-        <div className="flex flex-wrap justify-center gap-4 text-xs text-gray-500">
-          <span>• UAE market proven</span>
-          <span>• Premium quality assured</span>
-          <span>• Perfect for Indian conditions</span>
-          <span>• Local service support</span>
         </div>
       </div>
     </div>

@@ -72,7 +72,7 @@ export default function MobileCTASection({ product, marketplaceLookup, siteSetti
             <>
               <button
                 onClick={() => setShowAllMarketplaces(!showAllMarketplaces)}
-                className="w-full mt-3 py-2 text-sm text-blue-600 font-medium flex items-center justify-center gap-2 hover:text-blue-700 transition-colors"
+                className="w-full mt-3 py-3 min-h-[44px] text-sm text-blue-600 font-medium flex items-center justify-center gap-2 hover:text-blue-700 transition-colors"
               >
                 <span>{showAllMarketplaces ? 'Show Less' : `+${additionalMarketplaces.length} More Options`}</span>
                 <ChevronDown className={`w-4 h-4 transition-transform ${showAllMarketplaces ? 'rotate-180' : ''}`} />
@@ -142,7 +142,7 @@ export default function MobileCTASection({ product, marketplaceLookup, siteSetti
       <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200">
         <button
           onClick={() => setShowBulkOptions(!showBulkOptions)}
-          className="w-full flex items-center justify-between"
+          className="w-full flex items-center justify-between py-2 min-h-[44px]"
         >
           <div className="flex items-center gap-3">
             <Users className="w-5 h-5 text-green-600" />

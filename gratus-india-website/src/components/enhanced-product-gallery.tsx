@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { urlFor } from "@/lib/sanity";
@@ -22,11 +23,14 @@ export default function EnhancedProductGallery({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showMagnifier, setShowMagnifier] = useState(false);
   const [imagePosition, setImagePosition] = useState({ x: 0, y: 0 });
+  const [magnifierPosition, setMagnifierPosition] = useState({ x: 0, y: 0 });
   const [showMobilePreview, setShowMobilePreview] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [panPosition, setPanPosition] = useState({ x: 0, y: 0 });
+  const [isLoading, setIsLoading] = useState(true);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const galleryRef = useRef<HTMLDivElement>(null);
 
   const nextImage = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % images.length);
@@ -38,6 +42,28 @@ export default function EnhancedProductGallery({
 
   const handleMouseEnter = () => {
     setShowMagnifier(true);
+    updateMagnifierPosition();
+  };
+
+  const updateMagnifierPosition = () => {
+    if (galleryRef.current) {
+      const rect = galleryRef.current.getBoundingClientRect();
+      const magnifierWidth = 550; // Even larger for better zoom experience
+      const magnifierHeight = 550; // Even larger for better zoom experience
+      
+      // Position magnifier to the right of gallery, vertically centered
+      const x = rect.right + 24; // Slightly more gap for larger magnifier
+      const y = rect.top + (rect.height / 2) - (magnifierHeight / 2);
+      
+      // Ensure magnifier doesn't go off screen
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      
+      const finalX = Math.min(x, viewportWidth - magnifierWidth - 24);
+      const finalY = Math.max(24, Math.min(y, viewportHeight - magnifierHeight - 24));
+      
+      setMagnifierPosition({ x: finalX, y: finalY });
+    }
   };
 
   const handleMouseLeave = () => {
@@ -134,6 +160,23 @@ export default function EnhancedProductGallery({
     }
   };
 
+  // Update magnifier position on scroll/resize
+  useEffect(() => {
+    const handleScrollResize = () => {
+      if (showMagnifier) {
+        updateMagnifierPosition();
+      }
+    };
+
+    window.addEventListener('scroll', handleScrollResize, { passive: true });
+    window.addEventListener('resize', handleScrollResize);
+    
+    return () => {
+      window.removeEventListener('scroll', handleScrollResize);
+      window.removeEventListener('resize', handleScrollResize);
+    };
+  }, [showMagnifier]);
+
   // Cleanup on unmount
   useEffect(() => {
     return () => {
@@ -148,7 +191,8 @@ export default function EnhancedProductGallery({
       <div className={cn("w-full max-w-2xl mx-auto", className)}>
         {/* Main Image */}
         <div 
-          className="h-[300px] md:h-[400px] lg:h-[450px] rounded-xl relative mb-4 bg-gradient-to-br from-gray-50 to-gray-100 group cursor-crosshair lg:cursor-crosshair cursor-pointer flex items-center justify-center p-2 md:p-4 lg:p-6"
+          ref={galleryRef}
+          className="h-[300px] md:h-[400px] lg:h-[450px] rounded-xl relative mb-4 bg-white group cursor-crosshair lg:cursor-crosshair cursor-pointer flex items-center justify-center p-2 md:p-4 lg:p-6"
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           onMouseMove={handleMouseMove}
@@ -159,15 +203,31 @@ export default function EnhancedProductGallery({
             }
           }}
         >
+          {/* Loading skeleton */}
+          {isLoading && (
+            <div className="absolute inset-0 bg-gray-200 animate-pulse rounded-lg flex items-center justify-center">
+              <div className="text-gray-400 text-sm">Loading...</div>
+            </div>
+          )}
+          
           <Image
-            src={urlFor(images[currentIndex]).quality(90).url()}
+            src={urlFor(images[currentIndex])
+              .quality(90)
+              .format('webp')
+              .url()}
             alt={`${alt} - Image ${currentIndex + 1}`}
-            width={0}
-            height={0}
-            sizes="100vw"
+            width={600}
+            height={450}
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
             quality={90}
-            className="w-auto h-auto max-w-full max-h-[250px] md:max-h-[350px] lg:max-h-[400px] transition-transform duration-200"
+            className={cn(
+              "w-auto h-auto max-w-full max-h-[250px] md:max-h-[350px] lg:max-h-[400px] transition-all duration-300 hover:scale-[1.02]",
+              isLoading ? "opacity-0" : "opacity-100"
+            )}
             priority={currentIndex === 0}
+            placeholder="blur"
+            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R+Rj5m9T0QdMyiKjN4UNRpnvELZmhyrhFOzHpjfaWCNzYhvyjLwH3wBRsNCWYPsaOe9bA4tEJ0xEPvwMGzBLYb5NwX/Z"
+            onLoad={() => setIsLoading(false)}
           />
 
           {/* Navigation Arrows for Mobile */}
@@ -197,13 +257,6 @@ export default function EnhancedProductGallery({
               </Button>
             </>
           )}
-
-          {/* Image Counter */}
-          {images.length > 1 && (
-            <div className="absolute top-4 right-4 bg-black/70 text-white px-3 py-1 rounded-full text-sm font-medium">
-              {currentIndex + 1} / {images.length}
-            </div>
-          )}
         </div>
 
         {/* Thumbnail Carousel - Horizontal Scroll */}
@@ -227,12 +280,18 @@ export default function EnhancedProductGallery({
               >
                 <div className="absolute inset-1 md:inset-2 flex items-center justify-center">
                   <Image
-                    src={urlFor(image).width(80).height(80).quality(80).url()}
+                    src={urlFor(image)
+                      .width(80)
+                      .height(80)
+                      .quality(80)
+                      .format('webp')
+                      .url()}
                     alt={`${alt} - Thumbnail ${index + 1}`}
                     fill
                     sizes="80px"
                     quality={80}
-                    className="object-contain"
+                    className="object-contain transition-opacity duration-200"
+                    loading="lazy"
                   />
                 </div>
                 {/* Selected Overlay */}
@@ -245,18 +304,27 @@ export default function EnhancedProductGallery({
         )}
       </div>
 
-      {/* Amazon-Style Magnifier Overlay */}
-      {showMagnifier && (
-        <div 
-          className="fixed top-1/2 right-20 -translate-y-1/2 w-150 h-150 bg-white border-2 border-gray-300 rounded-lg shadow-2xl z-50 hidden lg:block pointer-events-none"
-          style={{
-            backgroundImage: `url(${urlFor(images[currentIndex]).quality(95).url()})`,
-            backgroundSize: '150%',
-            backgroundPosition: `${imagePosition.x}% ${imagePosition.y}%`,
-            backgroundRepeat: 'no-repeat'
-          }}
-        />
-      )}
+      {/* Magnifier rendered via Portal outside stacking context */}
+      {showMagnifier && typeof window !== 'undefined' && 
+        createPortal(
+          <div 
+            className="fixed bg-white border-2 border-gray-300 rounded-lg shadow-2xl pointer-events-none"
+            style={{
+              left: `${magnifierPosition.x}px`,
+              top: `${magnifierPosition.y}px`,
+              width: '550px',
+              height: '550px',
+              zIndex: 999999,
+              backgroundImage: `url(${urlFor(images[currentIndex]).quality(95).url()})`,
+              backgroundSize: '150%',
+              backgroundPosition: `${imagePosition.x}% ${imagePosition.y}%`,
+              backgroundRepeat: 'no-repeat',
+              display: window.innerWidth >= 1024 ? 'block' : 'none'
+            }}
+          />,
+          document.body
+        )
+      }
 
       {/* Mobile Preview Modal */}
       {showMobilePreview && (
