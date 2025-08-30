@@ -78,7 +78,7 @@ export default function HeroBanner({ hero }: HeroBannerProps) {
 
   return (
     <section 
-      className="relative h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[80vh] overflow-hidden"
+      className="relative h-[35vh] sm:h-[45vh] md:h-[60vh] lg:h-[70vh] overflow-hidden"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -111,7 +111,7 @@ export default function HeroBanner({ hero }: HeroBannerProps) {
               <div className="absolute inset-0 flex flex-col items-center justify-center px-4 md:px-8 lg:px-16">
                 <div className="flex flex-col sm:flex-row gap-4">
                   {slide.primaryButton && (
-                    <Button size="lg" className="text-base md:text-lg px-8 py-3" asChild>
+                    <Button size="lg" className="text-sm sm:text-base md:text-lg px-6 sm:px-8 py-2 sm:py-3" asChild>
                       <Link href={slide.primaryButton.link}>
                         {slide.primaryButton.text}
                       </Link>
@@ -121,7 +121,7 @@ export default function HeroBanner({ hero }: HeroBannerProps) {
                     <Button 
                       size="lg" 
                       variant="outline" 
-                      className="text-base md:text-lg px-8 py-3 border-white bg-white/10 text-white hover:bg-white hover:text-gray-900 backdrop-blur-sm" 
+                      className="text-sm sm:text-base md:text-lg px-6 sm:px-8 py-2 sm:py-3 border-white bg-white/10 text-white hover:bg-white hover:text-gray-900 backdrop-blur-sm" 
                       asChild
                     >
                       <Link href={slide.secondaryButton.link}>
@@ -160,11 +160,11 @@ export default function HeroBanner({ hero }: HeroBannerProps) {
                 "relative rounded-full touch-manipulation",
                 "focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent",
                 // Mobile: larger touch targets, desktop: smaller
-                "min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center",
+                "min-w-[36px] min-h-[36px] sm:min-w-[44px] sm:min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center",
                 prefersReducedMotion ? "transition-all duration-150" : "transition-all duration-300",
                 index === currentSlide 
-                  ? "h-3 w-8 sm:h-2 sm:w-8 bg-white" 
-                  : "h-3 w-3 sm:h-2 sm:w-2 bg-white/50 hover:bg-white/75"
+                  ? "h-2 w-6 sm:h-2 sm:w-8 md:h-2 md:w-8 bg-white" 
+                  : "h-2 w-2 sm:h-2 sm:w-2 md:h-2 md:w-2 bg-white/50 hover:bg-white/75"
               )}
               aria-label={`Go to slide ${index + 1}${index === currentSlide ? ', current slide' : ''}`}
               aria-current={index === currentSlide ? 'true' : 'false'}

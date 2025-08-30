@@ -188,19 +188,19 @@ export default function Navbar({ siteSettings }: NavbarProps) {
       </div>
 
       {/* Mobile Layout */}
-      <div className="flex md:hidden min-h-16 py-3 items-center px-4">
+      <div className="flex md:hidden min-h-12 py-2 items-center px-4">
         {/* Hamburger Menu - Left */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
             <Button 
               variant="ghost" 
               size="sm" 
-              className="min-h-11 min-w-11 p-3"
+              className="min-h-10 min-w-10 p-2.5"
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
               aria-label="Toggle navigation menu"
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
           <SheetContent 
@@ -331,15 +331,15 @@ export default function Navbar({ siteSettings }: NavbarProps) {
               <Image
                 src={urlFor(siteSettings.logo).fit('max').width(240).url()}
                 alt={siteSettings.logo.alt || siteSettings.siteTitle || "Gratus India"}
-                width={140}
-                height={48}
-                sizes="140px"
+                width={120}
+                height={40}
+                sizes="120px"
                 quality={85}
-                className="max-h-12 w-auto object-contain"
+                className="max-h-10 w-auto object-contain"
                 priority
               />
             ) : (
-              <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-xl font-bold text-transparent">
+              <div className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-lg font-bold text-transparent">
                 {siteSettings?.siteTitle || "Gratus India"}
               </div>
             )}

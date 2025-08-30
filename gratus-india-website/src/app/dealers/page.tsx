@@ -205,27 +205,33 @@ export default function DealersPage() {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <Card className="text-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <Link href="/products/category/air-conditioner" className="block">
+          <Card className="text-center hover:shadow-lg hover:scale-105 transition-all duration-200 cursor-pointer h-full">
             <CardContent className="p-6">
               <h3 className="font-semibold mb-2">Air Conditioners</h3>
               <p className="text-sm text-gray-600">Split, Window, and Inverter ACs for every space</p>
             </CardContent>
           </Card>
-          
-          <Card className="text-center">
+          </Link>
+
+          <Link href="/products/category/washing-machine" className="block">
+          <Card className="text-center hover:shadow-lg hover:scale-105 transition-all duration-200 cursor-pointer h-full">
             <CardContent className="p-6">
               <h3 className="font-semibold mb-2">Washing Machines</h3>
               <p className="text-sm text-gray-600">Advanced washing technology for superior fabric care</p>
             </CardContent>
           </Card>
-          
-          <Card className="text-center">
+          </Link>
+
+          <Link href="/products/category/tv" className="block">
+          <Card className="text-center hover:shadow-lg hover:scale-105 transition-all duration-200 cursor-pointer h-full">
             <CardContent className="p-6">
               <h3 className="font-semibold mb-2">TVs</h3>
               <p className="text-sm text-gray-600">Next-generation entertainment displays</p>
             </CardContent>
           </Card>
+          </Link>
         </div>
       </section>
 

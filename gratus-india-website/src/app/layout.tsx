@@ -20,6 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+export const viewport = "width=device-width, initial-scale=1.0";
+
 export default async function RootLayout({
   children,
 }: Readonly<{
