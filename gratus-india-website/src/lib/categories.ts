@@ -9,12 +9,13 @@ export const productCategories = {
     label: 'Washing Machines', 
     available: false,
     comingSoonText: 'Coming Q2 2025',
+    href: '/products/category/washing-machine',
     description: 'Advanced washing technology for superior fabric care'
   },
   'tv': { 
     label: 'TVs', 
-    available: false,
-    comingSoonText: 'Coming Q3 2025',
+    available: true,
+    href: '/products/category/tv',
     description: 'Next-generation entertainment displays'
   }
 } as const;
