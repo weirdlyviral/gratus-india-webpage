@@ -14,6 +14,7 @@ import PortableTextRenderer from "@/components/portable-text";
 import { client, queries } from "@/lib/sanity";
 import { Product, WhereToBuy, SiteSettings } from "@/types";
 import { ArrowLeft, Star, MapPin, Phone } from "lucide-react";
+import { productCategories } from "@/lib/categories";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -87,8 +88,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <h1 className="text-2xl md:text-3xl xl:text-4xl font-bold text-gray-900 leading-tight mb-3">
           {product.title}
         </h1>
-        
-        {/* Key Value Proposition */}
+        {productCategories?.[product.category]?.label === "Air Conditioners" && (
         <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-green-600 text-xl">✓</span>
@@ -97,8 +97,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="text-sm text-gray-700 leading-relaxed">
             {siteSettings?.heritage?.uaeYears || 15}+ years proven reliability in extreme conditions means superior performance for Indian climate
           </p>
-        </div>
+        </div> )}
       </div>
+      
 
       {/* ZONE 2: ENGAGEMENT SECTION (800-1600px) - Build Interest */}
       <div className="lg:grid lg:grid-cols-2 lg:gap-8 xl:gap-12 mb-8 md:mb-12">
