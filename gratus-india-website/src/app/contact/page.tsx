@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";

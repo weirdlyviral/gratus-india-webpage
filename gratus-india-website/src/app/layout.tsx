@@ -6,6 +6,8 @@ import Footer from "@/components/footer";
 import { client, queries } from "@/lib/sanity";
 import { SiteSettings } from "@/types";
 
+export const revalidate = 60;
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",

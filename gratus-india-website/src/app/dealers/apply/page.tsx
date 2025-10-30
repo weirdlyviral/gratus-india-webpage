@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import DealerForm from "@/components/dealer-form";
 
 export default function DealerApplicationPage() {

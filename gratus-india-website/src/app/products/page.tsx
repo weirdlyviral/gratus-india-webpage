@@ -1,3 +1,4 @@
+export const revalidate = 60;
 import ProductCard from "@/components/product-card";
 import { client, queries } from "@/lib/sanity";
 import { Product } from "@/types";

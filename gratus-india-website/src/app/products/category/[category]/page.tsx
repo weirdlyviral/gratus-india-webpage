@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { productCategories, CategoryKey } from "@/lib/categories";
 import Link from "next/dist/client/link";
 
+export const revalidate = 60;
+
 interface CategoryPageProps {
   params: Promise<{
     category: string;
