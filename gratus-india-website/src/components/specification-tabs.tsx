@@ -13,7 +13,8 @@ import {
   ChevronDown,
   ChevronRight,
   Search,
-  X
+  X,
+  ChevronUp
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -34,11 +35,6 @@ interface SpecGroup {
 }
 
 export default function SpecificationTabs({ product, className }: SpecificationTabsProps) {
-  const [activeTab, setActiveTab] = useState<string>("performance");
-  const [expandedMobile, setExpandedMobile] = useState<string | null>("performance");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [showSearch, setShowSearch] = useState(false);
-
   // Build specification groups
   const specGroups: SpecGroup[] = [
     // Performance Specifications
@@ -75,7 +71,7 @@ export default function SpecificationTabs({ product, className }: SpecificationT
     // Power & Electrical
     {
       id: "electrical",
-      title: "Electrical",
+      title: "Power",
       icon: <Zap className="w-5 h-5" />,
       specs: [
         ...(product.powerConsumption ? [
@@ -143,6 +139,16 @@ export default function SpecificationTabs({ product, className }: SpecificationT
     }
   ].filter(group => group.specs.length > 0); // Only show groups with specs
 
+  // Dynamically determine the default active tab/accordion
+  const firstTabId = specGroups.length > 0 ? specGroups[0].id : undefined;
+
+  const [activeTab, setActiveTab] = useState<string>(firstTabId || "");
+  const [expandedMobile, setExpandedMobile] = useState<string | null>(firstTabId || null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [showSearch, setShowSearch] = useState(false);
+  // Local state for expansion per group (desktop). Object with group.id => boolean
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
+
   // Filter specs based on search term
   const filteredSpecGroups = specGroups.map(group => ({
     ...group,
@@ -169,7 +175,6 @@ export default function SpecificationTabs({ product, className }: SpecificationT
             </div>
             <div>
               <h2 className="text-2xl font-bold text-gray-900">Technical Specifications</h2>
-              <p className="text-sm text-gray-600">{totalSpecs} detailed specifications</p>
             </div>
           </div>
           
@@ -214,89 +219,74 @@ export default function SpecificationTabs({ product, className }: SpecificationT
           </div>
         </div>
 
-        {/* Desktop Tabs */}
+        {/* Desktop: Inline summary 2-column grid, all specs shown */}
         <div className="hidden md:block">
-          {/* Tab Navigation - Hide if searching */}
-          {searchTerm === "" && (
-            <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-200">
-              {specGroups.map((group) => (
-                <button
-                  key={group.id}
-                  className={cn(
-                    "flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 border-b-2",
-                    activeTab === group.id
-                      ? "bg-blue-50 text-blue-700 border-blue-600 font-semibold"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50 border-transparent"
-                  )}
-                  onClick={() => setActiveTab(group.id)}
-                >
-                  {group.icon}
-                  <span>{group.title}</span>
-                  <span className="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">
-                    {group.specs.length}
-                  </span>
-                </button>
+          {/* Show nothing if searching (keep search UX as-is) */}
+          {searchTerm === "" ? (
+            <div className="grid grid-cols-2 gap-6">
+              {filteredSpecGroups.map(group => {
+                return (
+                  <div
+                    key={group.id}
+                    className="border border-gray-200 rounded-xl px-0 pb-1 pt-0 bg-white shadow-sm flex flex-col h-full"
+                  >
+                    <div className="flex items-center gap-3 px-6 pt-5 pb-2">
+                      {group.icon}
+                      <h3 className="font-semibold text-gray-900 text-lg">
+                        {group.title}
+                      </h3>
+                    </div>
+                    <div className="space-y-0 px-6 pb-4">
+                      {group.specs.map((spec, idx) => (
+                        <div
+                          key={idx}
+                          className="flex justify-between items-center py-2 border-b border-gray-200 last:border-b-0 bg-white"
+                        >
+                          <span className="text-sm font-medium text-gray-700">{spec.key}</span>
+                          <span className="text-sm text-gray-900 font-semibold text-right">{spec.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            // Search: keep current behavior
+            <div className="space-y-6">
+              {filteredSpecGroups.map((group) => (
+                group.specs.length > 0 && (
+                  <div key={group.id}>
+                    <div className="flex items-center gap-2 mb-3">
+                      {group.icon}
+                      <h3 className="font-semibold text-gray-900">{group.title}</h3>
+                      <span className="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full">
+                        {group.specs.length} matches
+                      </span>
+                    </div>
+                    <div className="space-y-2">
+                      {group.specs.map((spec, index) => (
+                        <div
+                          key={index}
+                          className="flex justify-between items-center py-3 px-4 bg-yellow-50 border border-yellow-200 rounded-lg hover:bg-yellow-100 transition-all duration-200"
+                        >
+                          <span className="font-medium text-gray-800">{spec.key}</span>
+                          <span className="text-gray-900 font-semibold">{spec.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )
               ))}
+              {filteredSpecGroups.every(group => group.specs.length === 0) && (
+                <div className="text-center py-8 text-gray-500">
+                  <Search className="w-8 h-8 mx-auto mb-3 text-gray-300" />
+                  <p>No specifications match your search</p>
+                  <p className="text-sm">Try different keywords</p>
+                </div>
+              )}
             </div>
           )}
-
-          {/* Tab Content or Search Results */}
-          <div className="grid gap-4">
-            {searchTerm === "" ? (
-              // Normal tab view
-              filteredSpecGroups
-                .filter(group => group.id === activeTab)
-                .map((group) => (
-                  <div key={group.id} className="space-y-3">
-                    {group.specs.map((spec, index) => (
-                      <div
-                        key={index}
-                        className="flex justify-between items-center py-3 px-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-all duration-200 group"
-                      >
-                        <span className="font-medium text-gray-800 group-hover:text-gray-900">{spec.key}</span>
-                        <span className="text-gray-900 font-semibold">{spec.value}</span>
-                      </div>
-                    ))}
-                  </div>
-                ))
-            ) : (
-              // Search results view - show all matching specs grouped
-              <div className="space-y-6">
-                {filteredSpecGroups.map((group) => (
-                  group.specs.length > 0 && (
-                    <div key={group.id}>
-                      <div className="flex items-center gap-2 mb-3">
-                        {group.icon}
-                        <h3 className="font-semibold text-gray-900">{group.title}</h3>
-                        <span className="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full">
-                          {group.specs.length} matches
-                        </span>
-                      </div>
-                      <div className="space-y-2">
-                        {group.specs.map((spec, index) => (
-                          <div
-                            key={index}
-                            className="flex justify-between items-center py-3 px-4 bg-yellow-50 border border-yellow-200 rounded-lg hover:bg-yellow-100 transition-all duration-200"
-                          >
-                            <span className="font-medium text-gray-800">{spec.key}</span>
-                            <span className="text-gray-900 font-semibold">{spec.value}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )
-                ))}
-                
-                {filteredSpecGroups.every(group => group.specs.length === 0) && (
-                  <div className="text-center py-8 text-gray-500">
-                    <Search className="w-8 h-8 mx-auto mb-3 text-gray-300" />
-                    <p>No specifications match your search</p>
-                    <p className="text-sm">Try different keywords</p>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
         </div>
 
         {/* Mobile Accordion */}
