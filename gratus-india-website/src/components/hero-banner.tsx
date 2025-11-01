@@ -96,7 +96,7 @@ export default function HeroBanner({ hero }: HeroBannerProps) {
             {/* Background Image */}
             <div className="absolute inset-0">
               <Image
-                src={urlFor(slide.backgroundImage).width(1920).height(1080).quality(90).url()}
+                src={urlFor(slide.backgroundImage).width(1200).height(400).quality(90).url()}
                 alt={slide.headline || 'Hero slide'}
                 fill
                 sizes="100vw"
